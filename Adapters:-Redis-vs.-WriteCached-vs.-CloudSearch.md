@@ -2,7 +2,8 @@
 
 `Redis::MetadataAdapter` is simply a functional clone of `Memory::MetadataAdapter` with one extra method added to its query service. In all other respects, `Redis` can be used as a fully functional primary metadata store, provided you have a redis server that is properly configured to save and persist its database.
 
-    # Instantiate a Redis::MetadataAdapter whose keys never expire to use as a primary metadata store
+    # Instantiate a Redis::MetadataAdapter whose keys never expire to use as
+    # a primary metadata store
     adapter = Valkyrie::Persistence::Redis::MetadataAdapter.new(expiration: nil)
 
 ### `QueryService#gone?`
@@ -12,11 +13,14 @@
 
 `WriteCached::MetadataAdapter` acts as a readback cache for a delayed-write primary backend. For example, if your primary backend can take 5-10 minutes to settle/commit new writes, wrapping it in a `WriteCached` adapter with a 15 minute expiration can provide a rolling cache of the last 15 minutes of writes (including deletes) to cover the delay.
 
-    # Instantiate a WriteCached::MetadataAdapter using a Redis::MetadataAdapter with a 15 minute
-    # expiration time to cover any commit/readback delays in the primary backend
+    # Instantiate a WriteCached::MetadataAdapter using a Redis::MetadataAdapter
+    # with a 15 minute expiration time to cover any commit/readback delays in
+    # the primary backend
     adapter = Valkyrie::Persistence::WriteCached::MetadataAdapter.new(
       primary_adapter: your_primary_backend_metadata_adapter,
-      cache_adapter: Valkyrie::Persistence::Redis::MetadataAdapter.new(expiration: 15.minutes)
+      cache_adapter: Valkyrie::Persistence::Redis::MetadataAdapter.new(
+          expiration: 15.minutes
+      )
     )
 
 ### Reconciling the cache with the backend
